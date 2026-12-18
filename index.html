@@ -209,6 +209,16 @@ async function send(r){
   }
   st.textContent="Chưa gửi được bài. Hãy sao chép dòng dưới đây và gửi cho giáo viên.";
 }
+$("exam").addEventListener("click",ev=>{
+  if(done)return;
+  const b=ev.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.t){track=d.t;render();return}
+  if(d.p==="1"){A1[+d.q]=+d.o}
+  else if(d.p==="2"){A2[+d.q][+d.k]=+d.v}
+  else return;
+  const y=scrollY;render();scrollTo(0,y);
+});
 </script>
 </body>
 </html>
