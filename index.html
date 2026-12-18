@@ -1,1789 +1,214 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>Đấu Trường CSS – Bài 14 (Tin học 12 KNTT)</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thi thử tốt nghiệp THPT – Tin học</title>
+<meta name="claude:search" content="Đề thi thử trực tuyến môn Tin học kỳ thi tốt nghiệp THPT, thời gian 50 phút. Thí sinh làm 24 câu trắc nghiệm, 4 câu đúng/sai và chọn một trong hai định hướng, có đồng hồ đếm ngược. Nộp bài là có điểm và đáp án từng câu. Giống phiếu làm bài trắc nghiệm online.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
 <style>
-  :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --primary-light: #eff6ff;
-    --success: #16a34a;
-    --success-bg: #dcfce7;
-    --success-dark: #15803d;
-    --warn: #d97706;
-    --warn-bg: #fef3c7;
-    --warn-dark: #92400e;
-    --danger: #dc2626;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #cbd5e1;
-    --code-bg: #0f172a;
-    --code-text: #f8fafc;
-  }
-
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.45;
-    min-height: 100vh;
-    min-height: 100dvh;
-  }
-
-  .screen {
-    display: none;
-    min-height: 100vh;
-    min-height: 100dvh;
-  }
-  .screen.active {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* START SCREEN */
-  #start-screen {
-    justify-content: center;
-    align-items: center;
-    padding: 16px;
-    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-    color: #fff;
-  }
-  .start-card {
-    background: #fff;
-    color: var(--text);
-    width: 100%;
-    max-width: 440px;
-    border-radius: 18px;
-    padding: 22px 18px;
-    box-shadow: 0 16px 36px rgba(0,0,0,0.25);
-  }
-  .badge {
-    display: inline-block;
-    background: #dbeafe;
-    color: var(--primary-dark);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-    letter-spacing: 0.3px;
-  }
-  .start-card h1 {
-    margin: 0 0 6px;
-    font-size: 22px;
-    color: #0f172a;
-  }
-  .start-card p {
-    margin: 0 0 14px;
-    color: var(--muted);
-    font-size: 13.5px;
-  }
-  .info-list {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 11px 13px;
-    margin-bottom: 14px;
-    font-size: 13px;
-  }
-  .info-list div { margin: 5px 0; }
-  .input-group { margin-bottom: 14px; }
-  .input-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .input-group input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-size: 16px; /* Chống iOS auto-zoom */
-    outline: none;
-    background: #fff;
-    color: var(--text);
-  }
-  .input-group input:focus { border-color: var(--primary); }
-
-  /* BUTTONS */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: transform 0.08s, opacity 0.15s, background-color 0.15s;
-    user-select: none;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-    width: 100%;
-    padding: 13px;
-    font-size: 15.5px;
-  }
-  .btn-primary:active { background: var(--primary-dark); }
-  .btn-success { background: var(--success); color: #fff; }
-  .btn-success:active { background: var(--success-dark); }
-  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-  .btn-outline:active { background: #f1f5f9; }
-  .btn-warn { background: var(--warn-bg); color: var(--warn-dark); border: 1px solid #fcd34d; }
-  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-
-  /* TOPBAR */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: #0f172a;
-    color: #fff;
-    padding: 8px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  }
-  .level-pills {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    touch-action: manipulation;
-  }
-  .level-pills::-webkit-scrollbar { display: none; }
-  .pill {
-    padding: 5px 9px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 700;
-    background: #334155;
-    color: #cbd5e1;
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
-    touch-action: manipulation;
-  }
-  .pill.active { background: var(--primary); color: #fff; }
-  .pill.done { background: var(--success); color: #fff; }
-
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .timer {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12.5px;
-    background: #1e293b;
-    padding: 5px 8px;
-    border-radius: 7px;
-    color: #93c5fd;
-    font-weight: 700;
-  }
-
-  /* WORKSPACE CONTAINER */
-  .container {
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 8px 8px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 10px 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-
-  /* MISSION HEADER & CHECKLIST */
-  .mission-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 4px;
-  }
-  .mission-title {
-    margin: 0;
-    font-size: 14.5px;
-    color: var(--primary-dark);
-    font-weight: 800;
-  }
-  .score-badge {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: #f1f5f9;
-    color: var(--muted);
-    border: 1px solid var(--border);
-    white-space: nowrap;
-  }
-  .score-badge.all-pass {
-    background: var(--success-bg);
-    color: var(--success-dark);
-    border-color: #86efac;
-  }
-  .mission-desc {
-    margin: 0 0 6px;
-    font-size: 12.5px;
-    color: #334155;
-    line-height: 1.4;
-  }
-  .checklist {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .check-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 12.5px;
-    padding: 5px 8px;
-    border-radius: 7px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    transition: all 0.15s;
-    line-height: 1.35;
-  }
-  .check-item.pass {
-    background: var(--success-bg);
-    border-color: #86efac;
-    color: #14532d;
-    font-weight: 600;
-  }
-  .check-icon {
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 10px;
-    flex-shrink: 0;
-    background: #e2e8f0;
-    color: #64748b;
-    font-weight: 800;
-  }
-  .check-item.pass .check-icon {
-    background: var(--success);
-    color: #fff;
-  }
-
-  /* HINT BOX */
-  .hint-box {
-    margin-top: 6px;
-    background: var(--warn-bg);
-    border: 1px solid #fcd34d;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 12px;
-    color: var(--warn-dark);
-    display: none;
-    line-height: 1.4;
-  }
-  .hint-box.show { display: block; }
-  .hint-box code {
-    background: rgba(255,255,255,0.8);
-    padding: 1px 4px;
-    border-radius: 4px;
-    font-family: ui-monospace, Consolas, monospace;
-    font-weight: 700;
-  }
-
-  /* PREVIEW TABS & IFRAME */
-  .tabs {
-    display: flex;
-    border-bottom: 1px solid #e2e8f0;
-    margin: -10px -12px 8px;
-    background: #f8fafc;
-    border-radius: 12px 12px 0 0;
-    overflow: hidden;
-  }
-  .tab-btn {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 7px 8px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    touch-action: manipulation;
-  }
-  .tab-btn.active {
-    color: var(--primary);
-    background: #fff;
-    border-bottom-color: var(--primary);
-  }
-  #preview-frame {
-    width: 100%;
-    height: 145px;
-    border: 1.5px solid #93c5fd;
-    border-radius: 8px;
-    background: #fff;
-    display: block;
-  }
-  #html-readonly {
-    display: none;
-    margin: 0;
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 8px 10px;
-    border-radius: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
-    overflow-x: auto;
-    white-space: pre-wrap;
-    min-height: 145px;
-    max-height: 190px;
-    line-height: 1.4;
-  }
-
-  /* EDITOR & QUICK-INSERT BAR */
-  
-  /* Khung hiển thị CSS cố định ở cuối file */
-  .locked-code-box {
-    margin-top: 8px;
-    background: #f8fafc;
-    border: 1.5px dashed #94a3b8;
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-  .locked-label {
-    font-weight: 700;
-    font-size: 11.5px;
-    color: #475569;
-    margin-bottom: 5px;
-  }
-  .locked-code-box pre {
-    margin: 0;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 12px;
-    color: #1e293b;
-    white-space: pre-wrap;
-    background: #f1f5f9;
-    padding: 6px 8px;
-    border-radius: 6px;
-    border: 1px solid #e2e8f0;
-    line-height: 1.4;
-  }
-  .editor-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .editor-label {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  /* THANH PHÍM TẮT CÓ NÚT ĐIỀU HƯỚNG VÀ CHỐNG GHOST-CLICK KHI VUỐT */
-  .quick-bar-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 6px;
-    width: 100%;
-  }
-  .qbar-arrow {
-    flex-shrink: 0;
-    width: 32px;
-    height: 38px;
-    background: #e2e8f0;
-    color: #1e293b;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 17px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-    transition: background 0.1s;
-  }
-  .qbar-arrow:active {
-    background: #cbd5e1;
-  }
-  .quick-bar {
-    flex: 1;
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 4px 2px;
-    -webkit-overflow-scrolling: touch;
-    touch-action: manipulation;
-    scrollbar-width: none;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  .quick-bar::-webkit-scrollbar { display: none; }
-  
-  .qbtn {
-    flex-shrink: 0;
-    min-height: 38px;
-    background: #f1f5f9;
-    color: #0f172a;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-    -webkit-user-select: none;
-    transition: transform 0.08s, background-color 0.12s;
-  }
-  .qbtn:active {
-    transform: scale(0.95);
-    background: #e2e8f0;
-  }
-  .qbtn.sym {
-    background: #dbeafe;
-    border-color: #93c5fd;
-    color: #1e40af;
-  }
-  .qbtn.imp {
-    background: #fee2e2;
-    border-color: #fca5a5;
-    color: #991b1b;
-    font-weight: 800;
-  }
-
-  #css-editor {
-    width: 100%;
-    min-height: 135px;
-    background: var(--code-bg);
-    color: var(--code-text);
-    border: 2px solid #334155;
-    border-radius: 9px;
-    padding: 10px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 16px; /* Bắt buộc 16px để ngăn iOS Safari auto-zoom khi chạm */
-    line-height: 1.45;
-    resize: vertical;
-    outline: none;
-    tab-size: 2;
-  }
-  #css-editor:focus { border-color: #60a5fa; }
-
-  .action-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-top: 8px;
-    flex-wrap: wrap;
-  }
-  #status-text {
-    font-size: 12.5px;
-    color: var(--muted);
-    font-weight: 700;
-    flex: 1;
-    min-width: 180px;
-  }
-
-  /* FINISH SCREEN (High visibility green for teacher inspection) */
-  #finish-screen {
-    justify-content: center;
-    align-items: center;
-    padding: 16px;
-    background: linear-gradient(135deg, #15803d 0%, #22c55e 100%);
-    color: #fff;
-    text-align: center;
-    position: relative;
-    overflow-y: auto;
-  }
-  .finish-card {
-    background: #fff;
-    color: var(--text);
-    width: 100%;
-    max-width: 440px;
-    border-radius: 20px;
-    padding: 24px 18px;
-    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
-    margin: auto;
-  }
-  .trophy { font-size: 50px; line-height: 1; margin-bottom: 8px; }
-  .finish-card h1 {
-    margin: 0 0 4px;
-    color: #15803d;
-    font-size: 22px;
-    font-weight: 800;
-  }
-  .student-badge {
-    display: inline-block;
-    background: #dcfce7;
-    color: #14532d;
-    font-weight: 800;
-    font-size: 17px;
-    padding: 6px 16px;
-    border-radius: 10px;
-    margin: 8px 0 12px;
-    border: 2px solid #86efac;
-    word-break: break-word;
-  }
-  .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .stat-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 8px;
-  }
-  .stat-val { font-size: 19px; font-weight: 800; color: var(--primary-dark); }
-  .stat-lbl { font-size: 11.5px; color: var(--muted); }
-
-  .cert-box {
-    background: #f8fafc;
-    border: 1.5px dashed #cbd5e1;
-    border-radius: 10px;
-    padding: 8px 10px;
-    margin-bottom: 12px;
-    font-size: 12px;
-    color: #334155;
-    text-align: left;
-  }
-  .cert-row { display: flex; justify-content: space-between; margin: 3px 0; }
-  .cert-code { font-family: ui-monospace, Consolas, monospace; font-weight: 800; color: #1e3a8a; }
-
-  .note-teacher {
-    font-size: 12.5px;
-    color: #166534;
-    background: #f0fdf4;
-    padding: 9px;
-    border-radius: 9px;
-    margin-bottom: 14px;
-    border: 1px dashed #4ade80;
-    line-height: 1.35;
-  }
-
-  /* Confetti canvas */
-  #confetti-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 99;
-  }
+:root{--onac:#fff;--bg:#f2f4f9;--card:#fff;--fg:#14213d;--mu:#5d6b85;--bd:#d5dbe8;--ac:#1f4fd8;--acb:#e4ebfc;--ok:#0f7a3d;--okb:#dff3e7;--no:#b42318;--nob:#fde7e5;--code:#eef1f7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--onac:#0b1020;--bg:#0f1524;--card:#18203a;--fg:#e8ecf7;--mu:#9aa7c4;--bd:#2b3556;--ac:#7ea0ff;--acb:#23305c;--ok:#5fd18d;--okb:#163a28;--no:#ff8f85;--nob:#45201f;--code:#111a30}}
+:root[data-theme="dark"]{color-scheme:dark;--onac:#0b1020;--bg:#0f1524;--card:#18203a;--fg:#e8ecf7;--mu:#9aa7c4;--bd:#2b3556;--ac:#7ea0ff;--acb:#23305c;--ok:#5fd18d;--okb:#163a28;--no:#ff8f85;--nob:#45201f;--code:#111a30}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}
+h2{font-size:1.1rem;margin:28px 0 4px}
+.mu{color:var(--mu);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px;margin:12px 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px}
+.bar b{font-variant-numeric:tabular-nums;font-size:1.3rem}
+.bar.low b{color:var(--no)}
+button{font:inherit;color:inherit;cursor:pointer}
+.go{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700}
+html[data-x] .go{color:#fff}
+.alt{background:none;border:1px solid var(--bd);border-radius:8px;padding:10px 18px}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);margin:4px 0 12px}
+.o{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:6px 8px}
+.o:hover{background:var(--acb)}
+.o i{flex:none;width:26px;height:26px;border:2px solid var(--mu);border-radius:50%;display:grid;place-items:center;font:700 .8rem/1 inherit;font-style:normal}
+.o.sel i{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.o.ok{background:var(--okb)}.o.ok i{background:var(--ok);border-color:var(--ok);color:var(--onac)}
+.o.no{background:var(--nob)}.o.no i{background:var(--no);border-color:var(--no);color:var(--onac)}
+.done .o{pointer-events:none}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;font:.85rem/1.5 ui-monospace,Consolas,monospace;margin:8px 0}
+.s{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--bd)}
+.tf{display:flex;gap:6px}
+.tf .o{width:auto;border:1px solid var(--bd);padding:4px 12px}
+.tf .o.sel{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:700}
+.tf .o.ok{background:var(--ok);border-color:var(--ok);color:var(--onac);font-weight:700}
+.tf .o.no{background:var(--no);border-color:var(--no);color:var(--onac);font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tabs button{border:1px solid var(--bd);border-radius:8px;padding:8px 14px;background:var(--card)}
+.tabs .on{background:var(--ac);border-color:var(--ac);color:#fff}
+.score{font-size:2.6rem;font-weight:700;color:var(--ac);line-height:1.1}
+.dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:9;padding:16px}
+.dlg>div{background:var(--card);border-radius:12px;padding:20px;max-width:380px}
+textarea{font:.85rem/1.4 ui-monospace,Consolas,monospace;width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;white-space:nowrap}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-
-<canvas id="confetti-canvas"></canvas>
-
-<!-- MÀN HÌNH BẮT ĐẦU -->
-<section id="start-screen" class="screen active">
-  <div class="start-card">
-    <span class="badge">TIN HỌC 12 • BÀI 14 • MỤC 2C</span>
-    <h1>Đấu Trường CSS</h1>
-    <p>Thực hành định dạng văn bản, tính kế thừa, thứ tự ưu tiên, <strong>*</strong> và <strong>!important</strong> trên điện thoại (100% offline, thời lượng mục tiêu 10–12 phút).</p>
-    <div class="info-list">
-      <div><strong>Màn 1:</strong> Bác sĩ sửa lỗi CSS (Ôn 1a–1c: sửa lỗi cú pháp ở h1 + căn đoạn văn)</div>
-      <div><strong>Màn 2:</strong> Tính kế thừa & Thứ tự ưu tiên (Ôn 2a–2b: dùng body và ghi đè h1, p)</div>
-      <div><strong>Màn 3:</strong> Trùm cuối với <code>*</code> và <code>!important</code> (Mục 2c: thắng chọn lọc)</div>
-      <div><strong>Chế độ Tự do:</strong> Mở khóa sau khi hoàn thành 3 màn chính</div>
-    </div>
-    <div class="input-group">
-      <label for="student-name">Họ và tên (hoặc STT + Tên):</label>
-      <input type="text" id="student-name" placeholder="Ví dụ: 12 - Nguyễn Văn A" autocomplete="off" autocapitalize="words" enterkeyhint="go">
-    </div>
-    <button class="btn btn-primary" onclick="startGame()">Bắt đầu thử thách →</button>
-    <div id="resume-hint" style="display:none; margin-top:10px; font-size:12px; text-align:center; color:var(--muted);">
-      <span>Đã khôi phục tiến trình làm bài trước đó. </span>
-      <a href="javascript:void(0)" onclick="clearAllData()" style="color:var(--danger); text-decoration:underline;">Bắt đầu lại từ đầu</a>
-    </div>
-  </div>
-</section>
-
-<!-- MÀN HÌNH LÀM BÀI -->
-<section id="game-screen" class="screen">
-  <header class="topbar">
-    <div class="level-pills" id="level-pills"></div>
-    <div class="topbar-right">
-      <div class="timer" id="timer-display">00:00</div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Đề bài & Checklist -->
-    <div class="card">
-      <div class="mission-header">
-        <h2 class="mission-title" id="mission-title"></h2>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span class="score-badge" id="score-badge">0/0</span>
-          <button class="btn btn-warn btn-sm" id="hint-btn" onclick="showNextHint()">💡 Gợi ý</button>
-        </div>
-      </div>
-      <p class="mission-desc" id="mission-desc"></p>
-      <div class="checklist" id="checklist"></div>
-      <div class="hint-box" id="hint-box"></div>
-    </div>
-
-    <!-- Xem trước trực tiếp / Mã HTML -->
-    <div class="card">
-      <div class="tabs">
-        <button class="tab-btn active" id="tab-preview" onclick="switchTab('preview')">👁️ Kết quả hiển thị (Live Preview)</button>
-        <button class="tab-btn" id="tab-html" onclick="switchTab('html')">📄 Mã HTML (Chỉ đọc)</button>
-      </div>
-      <iframe id="preview-frame" title="Xem trước CSS"></iframe>
-      <pre id="html-readonly"></pre>
-    </div>
-
-    <!-- Trình soạn thảo CSS -->
-    <div class="card">
-      <div class="editor-header">
-        <span class="editor-label">✏️ Nhập CSS trong &lt;style&gt; (Hiển thị trực tiếp ở trên)</span>
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-outline btn-sm" id="undo-btn" onclick="undoEditor()" title="Hoàn tác thao tác vừa nhập">↩ Hoàn tác</button>
-          <button class="btn btn-outline btn-sm" onclick="resetCurrentLevel()">↺ Làm lại</button>
-        </div>
-      </div>
-
-      <!-- Thanh phím tắt có nút mũi tên hỗ trợ và chống ấn nhầm 100% -->
-      <div class="quick-bar-wrapper">
-        <button type="button" class="qbar-arrow" onclick="scrollQuickBar(-140)" aria-label="Xem phím trước">‹</button>
-        <div class="quick-bar" id="quick-bar"></div>
-        <button type="button" class="qbar-arrow" onclick="scrollQuickBar(140)" aria-label="Xem phím sau">›</button>
-      </div>
-
-      
-      <!-- Khung hiển thị CSS cố định ở đầu file (Chỉ đọc) -->
-      <div class="locked-code-box locked-top-box" id="locked-top-box" style="display:none; margin-top:0; margin-bottom:8px;">
-        <div class="locked-label">🔒 Quy tắc CSS có sẵn ở đầu file (Luôn áp dụng trước code của em):</div>
-        <pre id="locked-top-text"></pre>
-      </div>
-
-      <textarea id="css-editor"
-        spellcheck="false"
-        autocapitalize="off"
-        autocomplete="off"
-        autocorrect="off"
-        placeholder="Nhập mã CSS tại đây..."></textarea>
-      <!-- Khung hiển thị CSS cố định (Chỉ đọc) ở Màn 4 -->
-      <div class="locked-code-box" id="locked-code-box" style="display:none;">
-        <div class="locked-label">🔒 Quy tắc CSS cố định ở cuối file (Luôn áp dụng sau code của em):</div>
-        <pre id="locked-code-text"></pre>
-      </div>
-
-      <div class="action-row">
-        <span id="status-text">Đạt đủ tiêu chí để qua màn</span>
-        <button class="btn btn-success" id="next-btn" disabled onclick="goNextLevel()">Màn tiếp theo →</button>
-      </div>
-    </div>
-  </main>
-</section>
-
-<!-- MÀN HÌNH HOÀN THÀNH (XANH LÁ NỔI BẬT ĐỂ GIÁO VIÊN KIỂM TRA NHANH) -->
-<section id="finish-screen" class="screen">
-  <div class="finish-card">
-    <div class="trophy">🏆</div>
-    <h1>HOÀN THÀNH XUẤT SẮC!</h1>
-    <div class="student-badge" id="final-name">Học sinh</div>
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-val" id="final-score">3 / 3</div>
-        <div class="stat-lbl">Màn chơi vượt qua</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="final-time">00:00</div>
-        <div class="stat-lbl">Thời gian hoàn thành</div>
-      </div>
-    </div>
-
-    <!-- Mã xác minh điện tử chống chụp màn hình của bạn -->
-    <div class="cert-box">
-      <div class="cert-row">
-        <span>Mã chứng nhận:</span>
-        <span class="cert-code" id="final-cert-code">CSS14-0000</span>
-      </div>
-      <div class="cert-row">
-        <span>Thời điểm xác nhận:</span>
-        <span id="final-timestamp" style="font-weight:600;">--:--:--</span>
-      </div>
-      <div class="cert-row">
-        <span>Môn học:</span>
-        <span>Tin học 12 (KNTT) - Bài 14</span>
-      </div>
-    </div>
-
-    <div class="note-teacher">
-      <strong>Lưu ý:</strong> Giữ nguyên màn hình màu xanh này và giơ điện thoại lên (hoặc chờ giáo viên kiểm tra).
-    </div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-outline" style="flex:1;" onclick="openSandbox()">🎨 Tự do sáng tạo</button>
-      <button class="btn btn-primary" style="flex:1; padding:10px; font-size:13.5px;" onclick="reviewLevels()">Xem lại bài</button>
-    </div>
-  </div>
-</section>
-
+<div class="bar" id="bar" hidden><span class="mu" id="prog"></span><b id="clock">50:00</b><button class="go" id="sub">Nộp bài</button></div>
+<main id="app">
+<div class="card" id="start">
+<h1>Thi thử tốt nghiệp THPT – Tin học</h1>
+<p class="mu">Thời gian làm bài 50 phút. Phần I: 24 câu trắc nghiệm. Phần II: 4 câu đúng/sai, gồm 2 câu chung và 2 câu theo định hướng bạn chọn. Hết giờ, hệ thống tự nộp bài.</p>
+<label>Họ và tên<input type="text" id="nm"></label>
+<label>Số báo danh<input type="text" id="sbd"></label>
+<button class="go" id="begin">Bắt đầu làm bài</button>
+</div>
+<div id="exam" hidden></div>
+</main>
+<div class="dlg" id="dlg" hidden><div><p id="dmsg"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="alt" id="dno">Làm tiếp</button><button class="go" id="dyes">Nộp bài</button></div></div></div>
 <script>
-const STORAGE_KEY = "DAU_TRUONG_CSS_B14_STATE";
-
-function stripComments(css) {
-  return css.replace(/\/\*[\s\S]*?\*\//g, "");
-}
-
-// Trích xuất phần thân { ... } của đúng selector cần kiểm tra (tránh đặt sai chỗ mà vẫn pass)
-
-function countSelectorBlocks(css) {
-  const clean = stripComments(css);
-  const matches = clean.match(/[^{}]+(?=\{)/g) || [];
-  const selectors = matches.map(s => s.trim()).filter(s => s.length > 0 && !s.startsWith("@"));
-  return {
-    count: selectors.length,
-    selectors: selectors
-  };
-}
-
-function checkPreservedRules(css, requiredSnippets) {
-  const clean = stripComments(css).replace(/\s+/g, " ");
-  for (const snip of requiredSnippets) {
-    const reg = new RegExp(snip.replace(/([:;{}])/g, "\\s*$1\\s*"), "i");
-    if (!reg.test(clean)) {
-      return { ok: false, missing: snip };
-    }
-  }
-  return { ok: true };
-}
-
-function getRuleBody(css, selector) {
-  const clean = stripComments(css);
-  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const regex = new RegExp("(?:^|[\\s},])" + escaped + "\\s*\\{([^}]*)\\}", "gi");
-  let bodies = [];
-  let match;
-  while ((match = regex.exec(clean)) !== null) {
-    bodies.push(match[1]);
-  }
-  return bodies.join(" ");
-}
-
-/* ===== DỮ LIỆU CÁC MÀN CHƠI ===== */
-/* ===== DỮ LIỆU CÁC MÀN CHƠI ===== */
-const LEVELS = [
-  // --- MÀN 1: BÁC SĨ SỬA LỖI CSS (ÔN 1a - 1c) ---
-  {
-    id: 1,
-    pill: "Màn 1",
-    title: "Màn 1: Bác sĩ sửa lỗi CSS (Ôn 1a – 1c)",
-    desc: "Sửa 2 lỗi cú pháp ở h1 (thiếu dấu chấm phẩy, sai tên thuộc tính), tự bổ sung chữ in nghiêng cho thẻ em, và viết thêm định dạng cho thẻ p theo 4 tiêu chí bên dưới!",
-    starterCss: `h1 {\n  color: red line-align: center;\n}\nem {\n  color: purple;\n}`,
-    html: `<article>
-  <h1>Lịch sử hình thành CSS</h1>
-  <p>CSS được đề xuất lần đầu tiên bởi Håkon Wium Lie vào ngày 10 tháng 10 năm 1994. Sau đó, World Wide Web Consortium (W3C) đã chuẩn hóa CSS nhằm tách biệt nội dung trang web với phần định dạng hiển thị.</p>
-  <p>Người đồng sáng lập dự án này là <em>Håkon Wium Lie</em> cùng với sự đóng góp lớn từ <em>Bert Bos</em>.</p>
-</article>`,
-    quickKeys: [
-      { label: "{ }", insert: "{\n  \n}", cls: "sym" },
-      { label: ":", insert: ": " },
-      { label: ";", insert: ";" },
-      { label: "p", insert: "p " },
-      { label: "text-align:", insert: "text-align: " },
-      { label: "center;", insert: "center;" },
-      { label: "left;", insert: "left;" },
-      { label: "justify;", insert: "justify;" },
-      { label: "line-align:", insert: "line-align: " },
-      { label: "font-style:", insert: "font-style: " },
-      { label: "italic;", insert: "italic;" },
-      { label: "normal;", insert: "normal;" },
-      { label: "bold;", insert: "bold;" },
-      { label: "text-indent:", insert: "text-indent: " },
-      { label: "2em;", insert: "2em;" },
-      { label: "1em;", insert: "1em;" },
-      { label: "line-height:", insert: "line-height: " },
-      { label: "1.6;", insert: "1.6;" },
-      { label: "1.2;", insert: "1.2;" },
-      { label: "color:", insert: "color: " },
-      { label: "red;", insert: "red;" },
-      { label: "purple;", insert: "purple;" },
-      { label: "blue;", insert: "blue;" }
-    ],
-    hints: [
-      "Nấc 1: Sửa h1: sau 'red' thiếu dấu ';' và thuộc tính căn giữa là 'text-align'. Bổ sung chữ in nghiêng cho thẻ em bằng thuộc tính: font-style: italic;.",
-      "Nấc 2: Khung gợi ý: h1 { color: red; text-align: center; } | em { color: purple; font-style: italic; } | p { text-indent: 2em; line-height: 1.6; }."
-    ],
-    checks: [
-      {
-        label: "Sửa lỗi h1: Chữ màu đỏ (red) và căn giữa (center)",
-        test: (doc, css) => {
-          const el = doc.querySelector("h1");
-          if (!el) return false;
-          const h1Body = getRuleBody(css, "h1");
-          const hasRed = /color\s*:\s*(red|#f00|#ff0000|rgb\(\s*255\s*,\s*0\s*,\s*0\s*\))/i.test(h1Body);
-          const hasTextAlign = /text-align\s*:\s*center/i.test(h1Body);
-          const noLineAlign = !/line-align/i.test(css);
-          const cs = doc.defaultView.getComputedStyle(el);
-          return hasRed && hasTextAlign && noLineAlign && cs.color === "rgb(255, 0, 0)" && cs.textAlign === "center";
-        }
-      },
-      {
-        label: "Thẻ em có chữ in nghiêng (italic) và màu tím (purple)",
-        test: (doc, css) => {
-          const el = doc.querySelector("em");
-          if (!el) return false;
-          const emBody = getRuleBody(css, "em");
-          const hasItalic = /font-style\s*:\s*italic/i.test(emBody);
-          const hasPurple = /color\s*:\s*(purple|#800080|rgb\(\s*128\s*,\s*0\s*,\s*128\s*\))/i.test(emBody);
-          const cs = doc.defaultView.getComputedStyle(el);
-          return hasItalic && hasPurple && cs.fontStyle === "italic" && cs.color === "rgb(128, 0, 128)";
-        }
-      },
-      {
-        label: "Đoạn văn p thụt lề dòng đầu tiên (ví dụ 2em hoặc > 0)",
-        test: (doc, css) => {
-          const el = doc.querySelector("p");
-          if (!el) return false;
-          const pBody = getRuleBody(css, "p");
-          const hasIndent = /text-indent\s*:\s*[^;}]/i.test(pBody);
-          const isIndented = parseFloat(doc.defaultView.getComputedStyle(el).textIndent) > 0;
-          return hasIndent && isIndented;
-        }
-      },
-      {
-        label: "Đoạn văn p có khoảng cách dòng thoáng hơn (từ 1.6 hoặc 24px trở lên)",
-        test: (doc, css) => {
-          const el = doc.querySelector("p");
-          if (!el) return false;
-          const pBody = getRuleBody(css, "p");
-          const hasLineHeight = /line-height\s*:\s*[^;}]/i.test(pBody);
-          const cs = doc.defaultView.getComputedStyle(el);
-          const lh = parseFloat(cs.lineHeight);
-          const fs = parseFloat(cs.fontSize) || 16;
-          return hasLineHeight && (lh >= fs * 1.55 || lh >= 24);
-        }
-      }
-    ]
-  },
-  // --- MÀN 2: TÍNH KẾ THỪA & THỨ TỰ ƯU TIÊN (ÔN 2a - 2b) ---
-  {
-    id: 2,
-    pill: "Màn 2",
-    title: "Màn 2: Tính kế thừa & Thứ tự ưu tiên (Ôn 2a – 2b)",
-    desc: "Phía trên ô nhập có sẵn 2 quy tắc cố định. Hãy viết thêm CSS vào ô bên dưới để: (1) toàn trang kế thừa phông không chân từ body, (2) đè lại tiêu đề h1 thành màu đỏ + căn giữa, và (3) đè lại đoạn văn p thành căn đều hai bên + cỡ chữ 18px!",
-    lockedTopCss: `h1 {\n  color: green;\n  text-align: left;\n}\np {\n  text-align: left;\n  font-size: 13px;\n}`,
-    starterCss: "",
-    html: `<article>\n  <h1>Kế thừa và Thứ tự ưu tiên</h1>\n  <p>Mọi phần tử con và <span>phần tử cháu (span)</span> đều tự động kế thừa phông chữ từ thẻ cha body.</p>\n  <p>Khi có nhiều quy tắc cùng tác động lên một phần tử, trình duyệt sẽ áp dụng quy tắc được viết sau cùng.</p>\n</article>`,
-    quickKeys: [
-      { label: "{ }", insert: "{\n  \n}", cls: "sym" },
-      { label: ":", insert: ": " },
-      { label: ";", insert: ";" },
-      { label: "body", insert: "body " },
-      { label: "h1", insert: "h1 " },
-      { label: "p", insert: "p " },
-      { label: "span", insert: "span " },
-      { label: "font-family:", insert: "font-family: " },
-      { label: "sans-serif;", insert: "sans-serif;" },
-      { label: "Arial;", insert: "Arial;" },
-      { label: "serif;", insert: "serif;" },
-      { label: "monospace;", insert: "monospace;" },
-      { label: "color:", insert: "color: " },
-      { label: "red;", insert: "red;" },
-      { label: "green;", insert: "green;" },
-      { label: "blue;", insert: "blue;" },
-      { label: "text-align:", insert: "text-align: " },
-      { label: "center;", insert: "center;" },
-      { label: "justify;", insert: "justify;" },
-      { label: "left;", insert: "left;" },
-      { label: "right;", insert: "right;" },
-      { label: "font-size:", insert: "font-size: " },
-      { label: "18px;", insert: "18px;" },
-      { label: "16px;", insert: "16px;" },
-      { label: "13px;", insert: "13px;" }
-    ],
-    hints: [
-      "Nấc 1: Dùng bộ chọn body với thuộc tính font-family để cả trang tự kế thừa. Viết lại bộ chọn h1 và p ở ô dưới sẽ tự động ghi đè các quy tắc ở khung khóa phía trên.",
-      "Nấc 2: Khung gợi ý: body { font-family: sans-serif; } | h1 { color: red; text-align: center; } | p { text-align: justify; font-size: 18px; }"
-    ],
-    checks: [
-      {
-        label: "Tính kế thừa: Toàn trang dùng phông không chân (sans-serif hoặc Arial) khai báo từ body",
-        test: (doc, css) => {
-          const bodyBody = getRuleBody(css, "body");
-          const hasFontInBody = /font-family\s*:\s*[^;}]*(sans-serif|arial)/i.test(bodyBody);
-          if (!hasFontInBody) return false;
-          const span = doc.querySelector("span");
-          if (!span) return false;
-          const spanFont = doc.defaultView.getComputedStyle(span).fontFamily.toLowerCase();
-          const refEl = doc.getElementById("__ref_sans");
-          const refFont = refEl ? doc.defaultView.getComputedStyle(refEl).fontFamily.toLowerCase() : "";
-          return hasFontInBody && (spanFont === refFont || spanFont.includes("sans-serif") || spanFont.includes("arial"));
-        }
-      },
-      {
-        label: "Ghi đè h1: Tiêu đề h1 có chữ màu đỏ (red) và căn giữa (center)",
-        test: (doc, css) => {
-          const el = doc.querySelector("h1");
-          if (!el) return false;
-          const h1Body = getRuleBody(css, "h1");
-          const hasRed = /color\s*:\s*(red|#f00|#ff0000|rgb\(\s*255\s*,\s*0\s*,\s*0\s*\))/i.test(h1Body);
-          const hasCenter = /text-align\s*:\s*center/i.test(h1Body);
-          const cs = doc.defaultView.getComputedStyle(el);
-          return hasRed && hasCenter && cs.color === "rgb(255, 0, 0)" && cs.textAlign === "center";
-        }
-      },
-      {
-        label: "Ghi đè p: Đoạn văn p căn đều hai bên (justify) và cỡ chữ lớn (từ 18px trở lên)",
-        test: (doc, css) => {
-          const el = doc.querySelector("p");
-          if (!el) return false;
-          const pBody = getRuleBody(css, "p");
-          const hasJustify = /text-align\s*:\s*justify/i.test(pBody);
-          const hasFontSize = /font-size\s*:\s*[^;}]*/i.test(pBody);
-          const cs = doc.defaultView.getComputedStyle(el);
-          return hasJustify && hasFontSize && cs.textAlign === "justify" && parseFloat(cs.fontSize) >= 17.5;
-        }
-      }
-    ]
-  },
-
-  // --- MÀN 3: TRÙM CUỐI * VÀ !IMPORTANT (MỤC 2c) ---
-  {
-    id: 3,
-    pill: "Màn 3",
-    title: "Màn 3: Trùm cuối * và !important (Mục 2c)",
-    desc: "Dưới ô nhập có 2 quy tắc CỐ ĐỊNH ở cuối file. Hãy sửa bẫy cú pháp !important cho h1 (giữ màu đỏ, không thụt lề 0em); viết thêm quy tắc cho p đổi sang màu blue (hoặc purple) để thắng bộ chọn * mà KHÔNG DÙNG !important!",
-    starterCss: `h1 {\n  text-indent: 0em;\n  color: blue;\n  text-align: center; !important\n}`,
-    lockedBottomCss: `h1 {\n  text-align: left;\n  color: red;\n}\n* {\n  color: green;\n  text-indent: 1em;\n}`,
-    html: `<div class="main-content">
-  <h1>Kí hiệu * và từ khóa !important</h1>
-  <h2>Quy tắc đặc biệt trong định dạng CSS</h2>
-  <p>Kí hiệu sao (*) áp dụng cho toàn bộ phần tử nhưng có độ ưu tiên thấp nhất. Từ khóa !important giúp một thuộc tính giành quyền ưu tiên tuyệt đối.</p>
-</div>`,
-    quickKeys: [
-      { label: "{ }", insert: "{\n  \n}", cls: "sym" },
-      { label: ":", insert: ": " },
-      { label: ";", insert: ";" },
-      { label: "!important", insert: " !important", cls: "imp" },
-      { label: "*", insert: "* " },
-      { label: "p", insert: "p " },
-      { label: "h1", insert: "h1 " },
-      { label: "h2", insert: "h2 " },
-      { label: "color:", insert: "color: " },
-      { label: "blue;", insert: "blue;" },
-      { label: "purple;", insert: "purple;" },
-      { label: "green;", insert: "green;" },
-      { label: "red;", insert: "red;" },
-      { label: "text-align:", insert: "text-align: " },
-      { label: "center;", insert: "center;" },
-      { label: "left;", insert: "left;" },
-      { label: "text-indent:", insert: "text-indent: " },
-      { label: "0em;", insert: "0em;" },
-      { label: "1em;", insert: "1em;" },
-      { label: "2em;", insert: "2em;" }
-    ],
-    hints: [
-      "Nấc 1: Cú pháp chuẩn: !important phải đặt TRƯỚC dấu chấm phẩy ; (sửa thành text-align: center !important;). Đừng đặt !important vào color: blue; vì h1 cần nhận màu đỏ từ dòng khóa bên dưới!",
-      "Nấc 2: Bộ chọn thẻ p tự nhiên mạnh hơn bộ chọn sao * nên chỉ cần viết: p { color: blue; } (tuyệt đối KHÔNG thêm !important vào p). Tiêu đề h2 sẽ tự động nhận màu green và thụt lề từ *."
-    ],
-    checks: [
-      {
-        label: "Sửa đúng cú pháp: h1 căn giữa (center) nhờ !important (thắng quy tắc căn trái ở khung khóa)",
-        test: (doc, css) => {
-          const el = doc.querySelector("h1");
-          if (!el) return false;
-          const clean = stripComments(css);
-          const hasCorrectImp = /text-align\s*:\s*center\s*!\s*important/i.test(clean);
-          const noBuggyImp = !/text-align\s*:\s*center\s*;\s*!\s*important/i.test(clean);
-          return hasCorrectImp && noBuggyImp && doc.defaultView.getComputedStyle(el).textAlign === "center";
-        }
-      },
-      {
-        label: "h1 nhận màu đỏ (red) từ dòng khóa bên dưới và không thụt lề (0em)",
-        test: (doc) => {
-          const el = doc.querySelector("h1");
-          if (!el) return false;
-          const cs = doc.defaultView.getComputedStyle(el);
-          return cs.color === "rgb(255, 0, 0)" && parseFloat(cs.textIndent) === 0;
-        }
-      },
-      {
-        label: "Thẻ p đổi sang màu xanh dương (blue hoặc purple) mà KHÔNG dùng !important",
-        test: (doc, css) => {
-          const el = doc.querySelector("p");
-          if (!el) return false;
-          const pBody = getRuleBody(css, "p");
-          const hasImpInP = /!\s*important/i.test(pBody);
-          const csColor = doc.defaultView.getComputedStyle(el).color;
-          const isBlueOrPurple = csColor === "rgb(0, 0, 255)" || csColor === "rgb(128, 0, 128)";
-          return !hasImpInP && isBlueOrPurple;
-        }
-      },
-      {
-        label: "Thẻ h2 vẫn nhận màu xanh lá (green) và thụt lề từ bộ chọn *",
-        test: (doc) => {
-          const el = doc.querySelector("h2");
-          if (!el) return false;
-          const cs = doc.defaultView.getComputedStyle(el);
-          return cs.color === "rgb(0, 128, 0)" && parseFloat(cs.textIndent) > 0;
-        }
-      }
-    ]
-  },
-
-  // --- MÀN 4: CHẾ ĐỘ TỰ DO (SANDBOX) ---
-  {
-    id: 4,
-    pill: "Tự do",
-    title: "Chế độ Tự do: Sáng tạo trang web của riêng em",
-    desc: "Chúc mừng em đã hoàn thành cả 3 màn thử thách! Tại đây em có thể tự do thử nghiệm mọi thuộc tính CSS: font-size, font-weight, font-style: italic, line-height, text-decoration...",
-    starterCss: `/* Tự do thử nghiệm các định dạng văn bản nâng cao */\nbody {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\nh1 {\n  color: #1e40af;\n  text-align: center;\n  text-decoration: underline;\n}\n\np {\n  text-indent: 2em;\n  text-align: justify;\n}\n\nem {\n  color: #b91c1c;\n  font-style: italic;\n}`,
-    html: `<article>
-  <h1>Làm chủ Định dạng Văn bản CSS</h1>
-  <h2>Kỹ năng thiết kế giao diện web hiện đại</h2>
-  <p>CSS giúp trang web trở nên trực quan, sinh động và dễ tiếp cận hơn đối với người đọc. Việc nắm vững tính kế thừa và thứ tự ưu tiên giúp mã nguồn gọn gàng và dễ bảo trì.</p>
-  <p>Hãy thử nghiệm đổi màu nền, viền, khoảng cách dòng và kích thước chữ cho các phần tử trên trang!</p>
-</article>`,
-    quickKeys: [
-      { label: "{ }", insert: "{\n  \n}", cls: "sym" },
-      { label: ":", insert: ": " },
-      { label: ";", insert: ";" },
-      { label: "*", insert: "* " },
-      { label: "!important", insert: " !important", cls: "imp" },
-      { label: "font-family:", insert: "font-family: " },
-      { label: "sans-serif;", insert: "sans-serif;" },
-      { label: "serif;", insert: "serif;" },
-      { label: "monospace;", insert: "monospace;" },
-      { label: "font-size:", insert: "font-size: " },
-      { label: "20px;", insert: "20px;" },
-      { label: "font-weight:", insert: "font-weight: " },
-      { label: "bold;", insert: "bold;" },
-      { label: "font-style:", insert: "font-style: " },
-      { label: "italic;", insert: "italic;" },
-      { label: "text-decoration:", insert: "text-decoration: " },
-      { label: "underline;", insert: "underline;" },
-      { label: "line-height:", insert: "line-height: " },
-      { label: "1.8;", insert: "1.8;" },
-      { label: "letter-spacing:", insert: "letter-spacing: " },
-      { label: "1px;", insert: "1px;" },
-      { label: "color:", insert: "color: " },
-      { label: "#2563eb;", insert: "#2563eb;" },
-      { label: "#16a34a;", insert: "#16a34a;" },
-      { label: "#dc2626;", insert: "#dc2626;" },
-      { label: "#9333ea;", insert: "#9333ea;" }
-    ],
-    hints: [
-      "Thử dùng letter-spacing: 2px để tăng khoảng cách giữa các chữ cái.",
-      "Thử dùng font-weight: bold kết hợp font-style: italic cho thẻ em!"
-    ],
-    checks: [],
-    isSandbox: true
-  }
+// Dán đường link Web app của Google Apps Script vào giữa hai dấu nháy bên dưới
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwEJjsSc3AYLIgOjIp-JDEMYCopEDX7kFJFB4W7DKm-CxXFmpJiTE6ShOxumzdU92cWyQ/exec";
+const P1=[
+["Theo cách hiểu phổ biến hiện nay, trí tuệ nhân tạo (AI) là:",["Loại phần cứng giúp máy tính xử lí dữ liệu nhanh hơn.","Khả năng máy tính làm các việc cần trí tuệ con người.","Mạng máy tính có phạm vi kết nối rộng khắp toàn cầu.","Phần mềm chuyên dùng để soạn thảo và in ấn văn bản."],1],
+["Ứng dụng nào sau đây sử dụng công nghệ nhận dạng tiếng nói?",["Mở khóa điện thoại thông minh bằng cách nhập mật khẩu.","Quét mã vạch để tính tiền hàng hóa tại quầy siêu thị.","Sao chép tệp từ máy tính sang thẻ nhớ của máy ảnh.","Đọc lời nói để điện thoại tự chuyển thành văn bản."],3],
+["Khả năng nào sau đây KHÔNG phải là đặc trưng của các hệ thống AI hiện nay?",["Có cảm xúc thật giống con người.","Học được tri thức từ dữ liệu.","Suy luận dựa trên tri thức đã có.","Nhận biết đối tượng trong ảnh."],0],
+["Một hệ thống hỗ trợ chẩn đoán dùng các luật dạng \"nếu có triệu chứng X và Y thì nghi ngờ bệnh Z\" để đưa ra kết luận. Hoạt động này thể hiện rõ nhất khả năng nào của AI?",["Nhận dạng được chữ viết tay.","Hiểu được tiếng nói tự nhiên.","Suy luận dựa trên tri thức.","Điều khiển rô bốt di chuyển."],2],
+["Bộ lọc thư rác ngày càng chính xác hơn sau khi người dùng đánh dấu nhiều thư là \"thư rác\". Điều này thể hiện",["Khả năng học từ dữ liệu.","Khả năng kết nối không dây.","Khả năng mở rộng hộp thư.","Khả năng nhận dạng khuôn mặt."],0],
+["Nguy cơ nào sau đây gắn trực tiếp với công nghệ tạo hình ảnh, giọng nói giả của AI?",["Ổ cứng máy tính nhanh bị đầy dữ liệu.","Màn hình máy tính bị giảm dần độ sáng.","Bàn phím máy tính bị liệt một số phím.","Kẻ xấu mạo danh người thân để lừa đảo."],3],
+["Trong mạng cục bộ, thiết bị Switch có chức năng chính là",["chuyển đổi tín hiệu giữa mạng trong nhà và đường truyền Internet.","nối các thiết bị trong LAN và chuyển dữ liệu đến đúng máy nhận.","lưu trữ tập trung toàn bộ dữ liệu của các máy tính trong mạng LAN.","phát hiện và tiêu diệt virus cho tất cả máy tính trong mạng LAN."],1],
+["Thiết bị nào sau đây phát sóng Wi-Fi để điện thoại, máy tính xách tay kết nối vào mạng cục bộ?",["Hub.","Switch.","Access Point.","Repeater cáp quang."],2],
+["Phát biểu nào sau đây phân biệt đúng Modem và Router?",["Modem định tuyến giữa các mạng, Router chỉ khuếch đại tín hiệu truyền.","Modem chỉ dùng cho mạng không dây, Router chỉ dùng cho mạng có dây.","Modem chỉ dùng để chia sẻ máy in, Router chỉ dùng để chia sẻ thư mục.","Modem chuyển đổi tín hiệu với ISP, Router định tuyến giữa các mạng."],3],
+["Máy giáo viên chia sẻ thư mục TaiLieu cho học sinh với quyền chỉ đọc (Read). Khi đó học sinh",["mở và sao chép được tệp nhưng không sửa được tệp gốc.","xóa được mọi tệp nhưng không tạo thêm được tệp mới.","đổi tên được thư mục đang lưu trên máy của giáo viên.","thấy được tên thư mục nhưng không thấy tệp bên trong."],0],
+["Hành vi nào sau đây thể hiện tính nhân văn trong không gian mạng?",["Chế giễu ngoại hình của người khác khi bình luận.","Động viên, chia sẻ với người đang gặp khó khăn.","Đăng ảnh người gặp nạn để thu hút thêm lượt xem.","Lập tài khoản ẩn danh để công kích bạn cùng lớp."],1],
+["Hành vi nào sau đây là thiếu văn hóa khi giao tiếp trên mạng?",["Dùng từ ngữ lịch sự khi nêu ý kiến cá nhân.","Xin phép bạn bè trước khi đăng ảnh chụp chung.","Dùng lời lẽ xúc phạm người có ý kiến khác mình.","Ghi rõ nguồn khi chia sẻ bài viết của người khác."],2],
+["Khi thấy một bạn trong lớp bị nhiều người chế giễu trên mạng xã hội, em nên làm gì?",["Chia sẻ tiếp bài viết đó để nhiều người cùng biết.","Bình luận hùa theo để không bị mọi người chú ý.","Đăng bài công kích lại những người đã chế giễu bạn.","Hỏi thăm bạn, lưu bằng chứng và báo với thầy cô."],3],
+["Vì sao nên kiểm chứng thông tin trước khi chia sẻ lời kêu gọi quyên góp trên mạng?",["Để tránh tiếp tay cho tin giả và hành vi lừa đảo.","Để bài chia sẻ nhận được nhiều lượt thích hơn.","Để đường truyền Internet hoạt động nhanh hơn.","Vì mọi lời kêu gọi trên mạng đều là giả mạo."],0],
+["Bạn em đăng một bức tranh còn nhiều chỗ chưa đẹp. Lời bình luận nào vừa trung thực vừa thể hiện sự tôn trọng?",["\"Tranh xấu thế này mà bạn cũng dám đăng lên mạng à.\"","\"Tranh đẹp hoàn hảo, bạn không cần sửa bất cứ chỗ nào.\"","\"Màu nền rất hài hòa, bạn chỉnh thêm tỉ lệ người nhé.\"","\"Vẽ thế này thì bạn nên bỏ hẳn việc vẽ tranh đi thôi.\""],2],
+["Khi soạn nội dung trang web, thẻ HTML nào dùng để tạo một đoạn văn?",["<br>","<p>","<hr>","<div-p>"],1],
+["Thuộc tính nào của thẻ <a> xác định địa chỉ của liên kết?",["src","link","url","href"],3],
+["Khi định dạng trang web bằng CSS, thuộc tính nào dùng để đặt màu chữ?",["color","font-color","text-color","foreground"],0],
+["Khi tạo bảng trên trang web bằng HTML, thẻ nào dùng để tạo một hàng?",["<td>","<th>","<tr>","<row>"],2],
+["Phát biểu nào đúng về hai bộ chọn CSS #tieude và .tieude?",["Cả hai đều chọn phần tử theo tên thẻ.","#tieude chọn theo giá trị id, .tieude chọn theo giá trị class.","#tieude chọn theo class, .tieude chọn theo id.","Hai cách viết luôn có tác dụng như nhau."],1],
+["Đoạn mã <ol type=\"a\" start=\"3\"><li>Mạng</li><li>Web</li></ol> hiển thị thứ tự của hai mục là",["a, b.","3, 4.","C, D.","c, d."],3],
+["Trong một biểu mẫu, vì sao các nút <input type=\"radio\"> để chọn khối lớp cần có cùng giá trị thuộc tính name?",["Để gộp thành một nhóm, mỗi lần chỉ chọn được một nút.","Để gộp thành một nhóm, mỗi lần chọn được tất cả các nút.","Để các nút trong biểu mẫu tự đổi màu khi được nháy chọn.","Để các nút trong biểu mẫu chuyển thành ô nhập văn bản."],0],
+["Cho đoạn mã. Dòng chữ được hiển thị với định dạng nào?",["Màu xanh, cỡ 20px.","Màu đen, cỡ 20px.","Màu đỏ, cỡ 20px.","Màu đỏ, cỡ chữ mặc định."],2,`<style>
+  p     { color: black; }
+  .note { color: blue; }
+  #warn { color: red; }
+</style>
+<p class="note" id="warn" style="font-size: 20px">Nộp bài trước 17 giờ</p>`],
+["Cần tạo bảng có hàng đầu là một ô tiêu đề \"Thời khóa biểu\" trải rộng trên cả 3 cột. Dòng mã nào phù hợp?",["<tr><th rowspan=\"3\">Thời khóa biểu</th></tr>","<tr><th colspan=\"3\">Thời khóa biểu</th></tr>","<tr colspan=\"3\"><th>Thời khóa biểu</th></tr>","<th><tr span=\"3\">Thời khóa biểu</tr></th>"],1]
 ];
-
-let currentIdx = 0;
-let savedCss = LEVELS.map(l => l.starterCss);
-let completed = LEVELS.map(() => false);
-let hintStage = 0;
-let startTime = null;
-let timerInterval = null;
-let initialFinishedTimeStr = "";
-let certCode = "";
-let certTimestamp = "";
-
-// Ghi nhớ vị trí con trỏ chính xác trong editor
-let lastSelectionStart = null;
-let lastSelectionEnd = null;
-
-function formatTime(sec) {
-  const m = String(Math.floor(sec / 60)).padStart(2, "0");
-  const s = String(sec % 60).padStart(2, "0");
-  return `${m}:${s}`;
-}
-
-function generateCertCode(name, timeStr) {
-  const cleanName = (name || "HOCSINH").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  let hash = 0;
-  const str = cleanName + timeStr + "B14KNTT";
-  for (let i = 0; i < str.length; i++) {
-    hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
-  }
-  const hex = Math.abs(hash).toString(16).toUpperCase().padStart(4, "0").slice(0, 4);
-  return `CSS14-${hex}`;
-}
-
-function getNowTimestamp() {
-  const d = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} - ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
-}
-
-/* LOCAL STORAGE PERSISTENCE */
-function saveStateToStorage() {
-  try {
-    const name = document.getElementById("student-name").value.trim();
-    const data = {
-      name,
-      currentIdx,
-      savedCss,
-      completed,
-      startTime,
-      initialFinishedTimeStr,
-      certCode,
-      certTimestamp
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch (e) {}
-}
-
-function loadStateFromStorage() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return false;
-    const data = JSON.parse(raw);
-    if (data.name) document.getElementById("student-name").value = data.name;
-    if (Array.isArray(data.savedCss) && data.savedCss.length === LEVELS.length) {
-      savedCss = data.savedCss;
-    }
-    if (Array.isArray(data.completed) && data.completed.length === LEVELS.length) {
-      completed = data.completed;
-    }
-    if (data.initialFinishedTimeStr) initialFinishedTimeStr = data.initialFinishedTimeStr;
-    if (data.certCode) certCode = data.certCode;
-    if (data.certTimestamp) certTimestamp = data.certTimestamp;
-
-    if (data.name || completed.some(Boolean)) {
-      document.getElementById("resume-hint").style.display = "block";
-    }
-    return true;
-  } catch (e) {
-    return false;
-  }
-}
-
-function clearAllData() {
-  if (confirm("Em có chắc chắn muốn xóa toàn bộ dữ liệu và làm lại từ đầu không?")) {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    location.reload();
-  }
-}
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-}
-
-function startGame() {
-  const nameInput = document.getElementById("student-name").value.trim();
-  document.getElementById("final-name").textContent = nameInput || "Học sinh";
-
-  if (!startTime) startTime = Date.now();
-  if (timerInterval) clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    const elapsed = Math.floor((Date.now() - startTime) / 1000);
-    document.getElementById("timer-display").textContent = formatTime(elapsed);
-  }, 1000);
-
-  saveStateToStorage();
-  showScreen("game-screen");
-
-  const allMainDone = [0, 1, 2].every(i => completed[i]);
-  const resumeIdx = allMainDone ? 0 : [0, 1, 2].find(i => !completed[i]);
-  loadLevel(resumeIdx >= 0 ? resumeIdx : 0);
-}
-
-function renderPills() {
-  const wrap = document.getElementById("level-pills");
-  wrap.innerHTML = "";
-  const allMainDone = [0, 1, 2].every(i => completed[i]);
-
-  LEVELS.forEach((lv, idx) => {
-    if (lv.isSandbox && !allMainDone) return;
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "pill" + (idx === currentIdx ? " active" : "") + (completed[idx] ? " done" : "");
-    btn.textContent = (completed[idx] && !lv.isSandbox ? "✓ " : "") + lv.pill;
-    btn.onclick = () => loadLevel(idx);
-    wrap.appendChild(btn);
-  });
-}
-
-function loadLevel(idx) {
-  currentIdx = idx;
-  undoStack = [];
-  const lv = LEVELS[idx];
-  hintStage = 0;
-  lastSelectionStart = null;
-  lastSelectionEnd = null;
-
-  document.getElementById("mission-title").textContent = lv.title;
-  document.getElementById("mission-desc").textContent = lv.desc;
-  document.getElementById("html-readonly").textContent = `<body>\n${lv.html}\n</body>`;
-  document.getElementById("css-editor").value = savedCss[idx];
-
-  // Reset Hint
-  const hintBox = document.getElementById("hint-box");
-  hintBox.classList.remove("show");
-  hintBox.innerHTML = "";
-  document.getElementById("hint-btn").textContent = `💡 Gợi ý (0/${lv.hints.length})`;
-
-  // Render Quick-Insert Bar (gắn data-insert, chống ghost-click)
-  const qbar = document.getElementById("quick-bar");
-  qbar.innerHTML = "";
-
-  lv.quickKeys.forEach(k => {
-    const b = document.createElement("button");
-    b.className = "qbtn " + (k.cls || "");
-    b.textContent = k.label;
-    b.type = "button";
-    b.setAttribute("data-insert", k.insert);
-    qbar.appendChild(b);
-  });
-
-  // Next button label: Màn 3 là màn chính cuối cùng (idx === 2)
-  const nextBtn = document.getElementById("next-btn");
-  if (lv.isSandbox) {
-    nextBtn.textContent = "🏆 Xem chứng nhận";
-    nextBtn.disabled = false;
-  } else if (idx === 2) {
-    nextBtn.textContent = "Hoàn thành 🏆";
-  } else {
-    nextBtn.textContent = "Màn tiếp theo →";
-  }
-
-  switchTab("preview");
-  renderPills();
-  updatePreviewAndCheck(true); // reload iframe with new level
-}
-
-function switchTab(tab) {
-  const isPrev = tab === "preview";
-  document.getElementById("tab-preview").classList.toggle("active", isPrev);
-  document.getElementById("tab-html").classList.toggle("active", !isPrev);
-  document.getElementById("preview-frame").style.display = isPrev ? "block" : "none";
-  document.getElementById("html-readonly").style.display = isPrev ? "none" : "block";
-
-  if (!isPrev) {
-    const lv = LEVELS[currentIdx];
-    let txt = "";
-    if (lv.lockedTopCss) {
-      txt += `<!-- QUY TẮC CSS CỐ ĐỊNH Ở ĐẦU FILE (CHỈ ĐỌC): -->\n<style>\n${lv.lockedTopCss}\n</style>\n\n`;
-    }
-    txt += `<!-- NỘI DUNG HTML: -->\n<body>\n${lv.html}\n</body>`;
-    if (lv.lockedBottomCss) {
-      txt += `\n\n<!-- QUY TẮC CSS CỐ ĐỊNH Ở CUỐI FILE (CHỈ ĐỌC): -->\n<style>\n${lv.lockedBottomCss}\n</style>`;
-    }
-    document.getElementById("html-readonly").textContent = txt;
-  }
-}
-
-/* HÀM CUỘN THANH PHÍM TẮT BẰNG MŨI TÊN (CỰC KỲ TIỆN CHO MOBILE) */
-function scrollQuickBar(offset) {
-  const qbar = document.getElementById("quick-bar");
-  if (qbar) {
-    qbar.scrollBy({ left: offset, behavior: "smooth" });
-  }
-}
-
-
-/* HỆ THỐNG HOÀN TÁC (UNDO) CHO TRÌNH SOẠN THẢO TRÊN ĐIỆN THOẠI */
-let undoStack = [];
-
-function pushUndo(code) {
-  if (code == null) return;
-  if (undoStack.length === 0 || undoStack[undoStack.length - 1] !== code) {
-    undoStack.push(code);
-    if (undoStack.length > 25) undoStack.shift();
-  }
-}
-
-function undoEditor() {
-  const ta = document.getElementById("css-editor");
-  if (undoStack.length > 0) {
-    const prev = undoStack.pop();
-    ta.value = prev;
-    savedCss[currentIdx] = prev;
-    saveStateToStorage();
-    updatePreviewAndCheck(false);
-  }
-}
-
-/* CHÈN PHÍM TẮT VÀO VỊ TRÍ CON TRỎ THÔNG MINH */
-function insertAtCursor(text) {
-  const ta = document.getElementById("css-editor");
-  const val = ta.value;
-  pushUndo(val);
-
-  let start = ta.selectionStart;
-  let end = ta.selectionEnd;
-
-  if (start == null || (start === 0 && end === 0 && lastSelectionStart == null)) {
-    const firstBrace = val.indexOf("{\n");
-    if (firstBrace !== -1) {
-      start = firstBrace + 4;
-      end = start;
-    } else {
-      start = val.length;
-      end = val.length;
-    }
-  } else if (lastSelectionStart != null && document.activeElement !== ta) {
-    start = lastSelectionStart;
-    end = lastSelectionEnd;
-  }
-
-  start = Math.max(0, Math.min(start, val.length));
-  end = Math.max(start, Math.min(end, val.length));
-
-  let cursorOffset = text.length;
-  if (text === "{\n  \n}") {
-    cursorOffset = 4;
-  } else if (text === "{ }") {
-    cursorOffset = 2;
-  }
-
-  ta.value = val.slice(0, start) + text + val.slice(end);
-  const newPos = start + cursorOffset;
-  ta.setSelectionRange(newPos, newPos);
-  lastSelectionStart = newPos;
-  lastSelectionEnd = newPos;
-
-  savedCss[currentIdx] = ta.value;
-  saveStateToStorage();
-  updatePreviewAndCheck(false); // fast live update
-}
-
-
-
-function resetCurrentLevel() {
-  const curVal = document.getElementById("css-editor").value;
-  pushUndo(curVal);
-  if (confirm("Em có muốn đặt lại mã CSS ban đầu của màn này không?")) {
-    savedCss[currentIdx] = LEVELS[currentIdx].starterCss;
-    document.getElementById("css-editor").value = savedCss[currentIdx];
-    saveStateToStorage();
-    updatePreviewAndCheck(false);
-  }
-}
-
-function showNextHint() {
-  const lv = LEVELS[currentIdx];
-  if (hintStage < lv.hints.length) hintStage++;
-  const hintBox = document.getElementById("hint-box");
-  hintBox.innerHTML = lv.hints.slice(0, hintStage).map(h => `<div style="margin:3px 0;">${h}</div>`).join("");
-  hintBox.classList.add("show");
-  document.getElementById("hint-btn").textContent = `💡 Gợi ý (${hintStage}/${lv.hints.length})`;
-}
-
-/**
- * CẬP NHẬT TRỰC TIẾP KHUNG HIỂN THỊ (LIVE PREVIEW ENGINE)
- * - Khi đang gõ: Cập nhật thẳng vào thẻ <style id="live-css"> trong DOM (0ms độ trễ, không reload iframe, phản hồi 100% theo từng ký tự gõ ở dưới).
- * - Không áp đặt màu sắc/phông chữ cố định để CSS của học sinh toàn quyền chi phối giao diện.
- */
-function updatePreviewAndCheck(forceReload = false) {
-  const lv = LEVELS[currentIdx];
-  const css = document.getElementById("css-editor").value;
-  savedCss[currentIdx] = css;
-
-  // Hiển thị khung locked-top-box nếu có code khóa ở đầu
-  const lockedTopBox = document.getElementById("locked-top-box");
-  if (lockedTopBox) {
-    if (lv.lockedTopCss) {
-      lockedTopBox.style.display = "block";
-      document.getElementById("locked-top-text").textContent = lv.lockedTopCss;
-    } else {
-      lockedTopBox.style.display = "none";
-    }
-  }
-
-  // Hiển thị khung locked-code-box nếu có code khóa ở cuối
-  const lockedBox = document.getElementById("locked-code-box");
-  if (lockedBox) {
-    if (lv.lockedBottomCss) {
-      lockedBox.style.display = "block";
-      document.getElementById("locked-code-text").textContent = lv.lockedBottomCss;
-    } else {
-      lockedBox.style.display = "none";
-    }
-  }
-
-  // Ghép CSS người dùng với CSS khóa ở đầu và cuối theo đúng thứ tự
-  const effectiveCss = (lv.lockedTopCss ? lv.lockedTopCss + "\n\n" : "") +
-    css +
-    (lv.lockedBottomCss ? "\n\n" + lv.lockedBottomCss : "");
-
-  const frame = document.getElementById("preview-frame");
-  
-  let frameDoc = null;
-  try {
-    frameDoc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-  } catch (e) {
-    frameDoc = null;
-  }
-
-  const currentLevelMarker = frameDoc ? frameDoc.getElementById("__current_level") : null;
-  const isSameLevel = currentLevelMarker && currentLevelMarker.getAttribute("data-level") === String(lv.id);
-
-  if (!forceReload && frameDoc && isSameLevel) {
-    let styleTag = frameDoc.getElementById("live-css");
-    if (!styleTag) {
-      styleTag = frameDoc.createElement("style");
-      styleTag.id = "live-css";
-      frameDoc.head.appendChild(styleTag);
-    }
-    styleTag.textContent = effectiveCss;
-    runChecks(frameDoc, css);
-  } else {
-    const docHtml = `<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<style>
-  body {
-    margin: 10px;
-    line-height: 1.45;
-  }
-  em {
-    font-style: normal;
-  }
+const P2=[
+{t:"Một trường THPT dùng trợ lí ảo trên trang web để trả lời câu hỏi của học sinh về lịch học, lịch thi. Học sinh gõ câu hỏi bằng tiếng Việt thông thường; trợ lí ảo được huấn luyện từ tài liệu của nhà trường.",s:[["Trợ lí ảo này là một ứng dụng của trí tuệ nhân tạo.",1],["Hiểu câu hỏi viết bằng ngôn ngữ tự nhiên là một khả năng đặc trưng của AI.",1],["Vì được huấn luyện từ tài liệu của trường nên mọi câu trả lời của trợ lí ảo đều chính xác, không cần kiểm tra lại.",0],["Khi triển khai, nhà trường nên chỉ thu thập dữ liệu cá nhân thật cần thiết và chuyển các trường hợp phức tạp cho giáo viên xử lí.",1]]},
+{t:"Một trường cần lắp mạng cho phòng máy gồm 30 máy tính để bàn và cung cấp Wi-Fi cho thư viện. Nhà cung cấp dịch vụ Internet đã lắp một Modem tích hợp Router, có 4 cổng LAN.",s:[["Có thể dùng Switch để nối các máy trong phòng máy bằng cáp thành một mạng LAN.",1],["Access Point giúp máy tính xách tay và điện thoại ở thư viện kết nối không dây vào mạng.",1],["Có thể cắm trực tiếp cả 30 máy vào các cổng LAN của Modem mà không cần thêm thiết bị.",0],["Máy giáo viên chia sẻ thư mục BaiNop, chỉ cần cấp quyền Read là học sinh chép được bài của mình vào thư mục đó.",0]]},
+{t:"Một hợp tác xã nông nghiệp cần phân loại xoài sau thu hoạch thành ba nhóm: \"loại 1\", \"loại 2\" và \"loại 3\" để định giá bán phù hợp. Dữ liệu của mỗi quả gồm khối lượng, kích thước, màu vỏ và số vết thâm trên vỏ. Có 2 bạn học sinh đề xuất phương pháp như sau:\n\nHọc sinh A: Mời các chuyên gia nông nghiệp gán nhãn \"loại 1\", \"loại 2\" và \"loại 3\" cho từng quả trong một tập xoài được chọn. Máy tính học cách phân loại từ tập dữ liệu đã gán nhãn này để phân loại cho các quả xoài khác.\n\nHọc sinh B: Máy tính tự động phân cụm toàn bộ tập dữ liệu xoài thành 3 cụm dựa trên sự tương đồng giữa các quả. Sau đó các chuyên gia được mời để gán nhãn cho các cụm này là \"loại 1\", \"loại 2\" và \"loại 3\".\n\nMột số bạn học sinh có ý kiến như sau:",s:[["Phương pháp của học sinh A là theo mô hình học máy có giám sát.",1],["Phương pháp của học sinh B là theo mô hình học máy không giám sát.",1],["Với phương pháp của học sinh B, ba cụm thu được chắc chắn trùng khớp với ba loại xoài theo tiêu chuẩn của chuyên gia.",0],["Với phương pháp của học sinh A, nếu nhiều quả xoài trong tập huấn luyện bị gán nhãn sai thì độ chính xác khi phân loại có thể giảm.",1]]},
+{t:"Cho hàm được viết bằng ngôn ngữ Python dưới đây. Một số bạn học sinh nhận xét về hàm trên như sau:",c:`def search(x, a, n):
+    pos = -1
+    i = 0
+    while (i < n) and (pos == -1):
+        if a[i] == x:
+            pos = i
+        i = i + 1
+    return pos`,s:[["Hàm thể hiện thuật toán tìm kiếm nhị phân.",0],["Hàm vẫn cho kết quả đúng khi mảng a chưa được sắp xếp.",1],["Trong trường hợp xấu nhất, độ phức tạp thời gian của hàm là O(log n).",0],["Nếu a = [4, 7, 1, 7], n = 4 và x = 7 thì hàm trả về 1.",1]]},
+{t:"Một nhóm học sinh dùng phần mềm tạo trang web trực tuyến để làm website cho câu lạc bộ Tin học, gồm các trang: Giới thiệu, Hoạt động, Đăng kí.",s:[["Nhóm có thể chọn một mẫu giao diện (theme) có sẵn của phần mềm.",1],["Có thể tạo thanh điều hướng để người xem chuyển giữa các trang.",1],["Chỉ cần lưu bản nháp, chưa xuất bản, là mọi người trên Internet đã truy cập được website.",0],["Để thu thập đăng kí thành viên, nhóm có thể chèn vào trang Đăng kí một biểu mẫu gồm ô nhập họ tên, lớp và nút gửi.",1]]},
+{t:"Cho đoạn mã của một trang web:",c:`<style>
+  h2     { color: navy; text-align: center; }
+  .hot   { color: red; }
+  #ds li { font-style: italic; }
 </style>
-<style id="live-css">
-${effectiveCss}
-</style>
-</head>
-<body>
-  <div id="__current_level" data-level="${lv.id}" style="display:none;"></div>
-  ${lv.html}
-  <span id="__ref_sans" style="display:none; font-family: sans-serif !important;">ref</span>
-</body>
-</html>`;
+<h2 class="hot">Lịch sinh hoạt</h2>
+<ul id="ds">
+  <li>Thứ Ba: HTML</li>
+  <li class="hot">Thứ Năm: CSS</li>
+</ul>
+<img src="anh/clb.jpg" alt="Ảnh câu lạc bộ" width="300">`,s:[["Thẻ <ul> tạo danh sách không đánh số thứ tự.",1],["Thuộc tính src của thẻ <img> dùng để khai báo văn bản thay thế khi ảnh không hiển thị.",0],["Tiêu đề \"Lịch sinh hoạt\" hiển thị màu đỏ và được căn giữa.",1],["Thêm quy tắc .hot { background-color: yellow; } thì chỉ dòng \"Thứ Năm: CSS\" có nền vàng, tiêu đề không bị ảnh hưởng.",0]]}
+];
+const TRACKS={cs:[2,3],ung:[4,5]};
+const A1=Array(24).fill(null),A2=P2.map(()=>[null,null,null,null]);
+let track=null,done=false,end=0,tmr;
+const $=id=>document.getElementById(id);
+const e=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const act=()=>[0,1,...(track?TRACKS[track]:[])];
+const f2=n=>String(n).padStart(2,"0");
 
-    frame.onload = () => {
-      try {
-        const loadedDoc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
-        if (loadedDoc) runChecks(loadedDoc, css);
-      } catch (e) {}
-    };
-    frame.srcdoc = docHtml;
-  }
-}
-
-function runChecks(doc, css) {
-  const lv = LEVELS[currentIdx];
-  const listEl = document.getElementById("checklist");
-  const nextBtn = document.getElementById("next-btn");
-  const statusText = document.getElementById("status-text");
-  const scoreBadge = document.getElementById("score-badge");
-
-  if (lv.isSandbox) {
-    listEl.innerHTML = `<div class="check-item pass"><span class="check-icon">★</span><span>Chế độ tự do: Mọi thay đổi hiển thị ngay ở khung bên dưới!</span></div>`;
-    scoreBadge.textContent = "Tự do";
-    scoreBadge.className = "score-badge all-pass";
-    statusText.textContent = "🎨 Đang ở chế độ sáng tạo tự do";
-    statusText.style.color = "var(--primary-dark)";
-    nextBtn.disabled = false;
-    return;
-  }
-
-  let passCount = 0;
-  listEl.innerHTML = "";
-  lv.checks.forEach(c => {
-    let ok = false;
-    try { ok = !!c.test(doc, css); } catch (e) { ok = false; }
-    if (ok) passCount++;
-    const item = document.createElement("div");
-    item.className = "check-item" + (ok ? " pass" : "");
-    item.innerHTML = `<span class="check-icon">${ok ? "✓" : "•"}</span><span>${c.label}</span>`;
-    listEl.appendChild(item);
+function qs(i){
+  const q=P2[i];
+  let h=`<div class="card"><p><b>Câu ${i+1}.</b> ${e(q.t).replace(/\n\n/g,"<br><br>")}</p>${q.c?`<pre>${e(q.c)}</pre>`:""}`;
+  q.s.forEach((s,k)=>{
+    const v=A2[i][k];
+    const cls=(w)=>{let c="o";if(done){if(s[1]===w)c+=" ok";else if(v===w)c+=" no"}else if(v===w)c+=" sel";return c};
+    h+=`<div class="s"><span>${"abcd"[k]}) ${e(s[0])}</span><span class="tf"><button class="${cls(1)}" data-p="2" data-q="${i}" data-k="${k}" data-v="1">Đúng</button><button class="${cls(0)}" data-p="2" data-q="${i}" data-k="${k}" data-v="0">Sai</button></span></div>`;
   });
-
-  const allPass = passCount === lv.checks.length;
-  scoreBadge.textContent = `${passCount}/${lv.checks.length}`;
-  scoreBadge.className = "score-badge" + (allPass ? " all-pass" : "");
-
-  if (allPass && !completed[currentIdx]) {
-    completed[currentIdx] = true;
-    saveStateToStorage();
-    renderPills();
-  }
-  nextBtn.disabled = !allPass;
-
-  if (allPass) {
-    statusText.textContent = "🎉 Tuyệt vời! Em đã đạt mọi tiêu chí.";
-    statusText.style.color = "var(--success)";
-  } else {
-    statusText.textContent = `Đã đạt ${passCount}/${lv.checks.length} tiêu chí`;
-    statusText.style.color = "var(--muted)";
-  }
+  return h+"</div>";
 }
-
-function goNextLevel() {
-  if (LEVELS[currentIdx].isSandbox) {
-    showFinishScreen();
-    return;
-  }
-  if (currentIdx < 2) {
-    loadLevel(currentIdx + 1);
-  } else {
-    showFinishScreen();
-  }
-}
-
-function showFinishScreen() {
-  if (timerInterval) clearInterval(timerInterval);
-
-  if (!initialFinishedTimeStr) {
-    const elapsed = Math.floor((Date.now() - (startTime || Date.now())) / 1000);
-    initialFinishedTimeStr = formatTime(elapsed);
-  }
-
-  const nameInput = document.getElementById("student-name").value.trim();
-  const displayName = nameInput || "Học sinh";
-  document.getElementById("final-name").textContent = displayName;
-  document.getElementById("final-time").textContent = initialFinishedTimeStr;
-
-  const doneMain = [0, 1, 2].filter(i => completed[i]).length;
-  document.getElementById("final-score").textContent = `${doneMain} / 3`;
-
-  if (!certCode) {
-    certCode = generateCertCode(displayName, initialFinishedTimeStr);
-    certTimestamp = getNowTimestamp();
-  }
-  document.getElementById("final-cert-code").textContent = certCode;
-  document.getElementById("final-timestamp").textContent = certTimestamp;
-
-  saveStateToStorage();
-  showScreen("finish-screen");
-  launchConfetti();
-}
-
-function openSandbox() {
-  showScreen("game-screen");
-  loadLevel(3);
-}
-
-function reviewLevels() {
-  showScreen("game-screen");
-  loadLevel(0);
-}
-
-/* HIỆU ỨNG PHÁO HOA CHÚC MỪNG THUẦN JS (ZERO DEPENDENCY) */
-function launchConfetti() {
-  const canvas = document.getElementById("confetti-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const colors = ["#22c55e", "#3b82f6", "#eab308", "#ec4899", "#a855f7", "#ef4444"];
-  const pieces = [];
-  for (let i = 0; i < 70; i++) {
-    pieces.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height - canvas.height,
-      size: Math.random() * 8 + 5,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      speedY: Math.random() * 3 + 2,
-      speedX: Math.random() * 2 - 1,
-      rotation: Math.random() * 360,
-      rotSpeed: Math.random() * 4 - 2
+function render(){
+  let h=`<h2>PHẦN I. Câu 1 đến câu 24</h2><p class="mu">Mỗi câu chỉ chọn một phương án.</p>`;
+  P1.forEach((q,i)=>{
+    h+=`<div class="card ${done?"done":""}"><p><b>Câu ${i+1}.</b> ${e(q[0])}</p>${q[3]?`<pre>${e(q[3])}</pre>`:""}`;
+    q[1].forEach((t,j)=>{
+      let c="o";
+      if(done){if(j===q[2])c+=" ok";else if(A1[i]===j)c+=" no"}else if(A1[i]===j)c+=" sel";
+      h+=`<button class="${c}" data-p="1" data-q="${i}" data-o="${j}"><i>${"ABCD"[j]}</i><span>${e(t)}</span></button>`;
     });
-  }
-
-  let animFrame;
-  let frameCount = 0;
-  function update() {
-    frameCount++;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
-      p.y += p.speedY;
-      p.x += p.speedX;
-      p.rotation += p.rotSpeed;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate((p.rotation * Math.PI) / 180);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
-      ctx.restore();
-    });
-
-    if (frameCount < 160) {
-      animFrame = requestAnimationFrame(update);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      cancelAnimationFrame(animFrame);
-    }
-  }
-  update();
+    h+="</div>";
+  });
+  h+=`<h2>PHẦN II. Đúng hoặc sai</h2><p class="mu">Mỗi ý a), b), c), d) chọn Đúng hoặc Sai.</p><h2>A. Phần chung</h2>${qs(0)}${qs(1)}<h2>B. Phần riêng</h2><p class="mu">Chọn một định hướng: Khoa học máy tính làm câu 3 và 4; Tin học ứng dụng làm câu 5 và 6.</p><div class="tabs"><button data-t="cs" class="${track==="cs"?"on":""}" ${done?"disabled":""}>Khoa học máy tính</button><button data-t="ung" class="${track==="ung"?"on":""}" ${done?"disabled":""}>Tin học ứng dụng</button></div>`;
+  h+=track?TRACKS[track].map(qs).join(""):`<p class="mu">Chọn định hướng để hiện câu hỏi.</p>`;
+  $("exam").innerHTML=h;
+  prog();
 }
-
-/* THEO DÕI VỊ TRÍ CON TRỎ KHI HỌC SINH TƯƠNG TÁC VỚI TEXTAREA */
-const editorEl = document.getElementById("css-editor");
-function updateSelectionRecord() {
-  if (editorEl) {
-    lastSelectionStart = editorEl.selectionStart;
-    lastSelectionEnd = editorEl.selectionEnd;
-  }
+function prog(){
+  let n=A1.filter(x=>x!==null).length,t=24;
+  act().slice(0).forEach(i=>{A2[i].forEach(v=>{t++;if(v!==null)n++})});
+  const t2=24+(track?16:8);
+  $("prog").textContent=`Đã làm ${n}/${t2}`;
+  return t2-n;
 }
-
-
-// Lưu lại trạng thái trước khi học sinh gõ tay để có thể Hoàn tác
-let typingTimer = null;
-let typingInitialVal = null;
-editorEl.addEventListener("keydown", (e) => {
-  if (!typingTimer) {
-    typingInitialVal = editorEl.value;
+function tick(){
+  const s=Math.max(0,Math.round((end-Date.now())/1000));
+  $("clock").textContent=`${f2(Math.floor(s/60))}:${f2(s%60)}`;
+  $("bar").classList.toggle("low",s<=300);
+  if(s<=0)finish();
+}
+function finish(){
+  if(done)return;
+  done=true;clearInterval(tmr);$("dlg").hidden=true;$("bar").hidden=true;
+  let s1=0;P1.forEach((q,i)=>{if(A1[i]===q[2])s1+=.25});
+  const tab=[0,.1,.25,.5,1];let s2=0;const det=[];
+  act().forEach(i=>{const k=P2[i].s.filter((s,j)=>A2[i][j]===s[1]).length;s2+=tab[k];det.push(`Câu ${i+1}: đúng ${k}/4 ý, ${tab[k]} điểm`)});
+  const tot=s1+s2,nm=$("nm").value.trim(),sbd=$("sbd").value.trim();
+  render();
+  $("exam").insertAdjacentHTML("afterbegin",`<div class="card" id="res"><p class="mu">${e(nm||"Thí sinh")}${sbd?" – SBD "+e(sbd):""}</p><div class="score">${tot.toFixed(2).replace(/\.?0+$/,"")}/10</div><p>Phần I: ${s1} điểm (${s1*4}/24 câu đúng)<br>Phần II: ${s2} điểm<br><span class="mu">${det.join("<br>")}</span></p>${track?"":'<p class="mu">Bạn chưa chọn định hướng nên Phần II chỉ tính 2 câu chung.</p>'}<p class="mu">Đáp án đúng được tô xanh, lựa chọn sai của bạn được tô đỏ.</p><p id="sendst" class="mu">Đang gửi bài cho giáo viên…</p><textarea id="code" readonly rows="2"></textarea></div>`);
+  const rec={name:nm,sbd,total:tot,s1,s2,track:track||"",a1:A1.map(v=>v===null?"-":"ABCD"[v]).join(""),a2:act().map(i=>A2[i].map(v=>v===null?"-":v?"Đ":"S").join("")).join(" "),ts:Date.now()};
+  $("code").value=[rec.name,rec.sbd,rec.total,rec.a1,rec.a2].join(" | ");
+  send(rec);
+  scrollTo(0,0);
+}
+$("begin").onclick=()=>{
+  $("start").hidden=true;$("exam").hidden=false;$("bar").hidden=false;
+  end=Date.now()+50*60000;tmr=setInterval(tick,1000);tick();render();
+};
+$("sub").onclick=()=>{
+  const left=prog();
+  $("dmsg").textContent=left?`Bạn còn ${left} ý chưa làm. Nộp bài bây giờ?`:"Bạn đã làm hết các câu. Nộp bài?";
+  $("dlg").hidden=false;
+};
+$("dno").onclick=()=>{$("dlg").hidden=true};
+$("dyes").onclick=finish;
+async function send(r){
+  const st=$("sendst");
+  if(!SCRIPT_URL){st.textContent="Chưa cấu hình nơi nhận bài. Hãy sao chép dòng dưới đây và gửi cho giáo viên.";return}
+  for(let i=0;i<3;i++){
+    try{
+      await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(r)});
+      st.textContent="Đã gửi bài cho giáo viên.";return;
+    }catch(x){await new Promise(z=>setTimeout(z,1500))}
   }
-  clearTimeout(typingTimer);
-  typingTimer = setTimeout(() => {
-    if (typingInitialVal != null) {
-      pushUndo(typingInitialVal);
-      typingInitialVal = null;
-    }
-    typingTimer = null;
-  }, 700);
-});
-
-editorEl.addEventListener("input", () => {
-  updateSelectionRecord();
-  saveStateToStorage();
-  updatePreviewAndCheck(false); // Cập nhật trực tiếp 0ms độ trễ
-});
-editorEl.addEventListener("keyup", updateSelectionRecord);
-editorEl.addEventListener("click", updateSelectionRecord);
-editorEl.addEventListener("touchend", updateSelectionRecord);
-editorEl.addEventListener("select", updateSelectionRecord);
-
-/* BỘ PHÂN GIẢI THAO TÁC VUỐT VÀ CHẶN HOÀN TOÀN GHOST-CLICK TRÊN QUICK-BAR */
-let isBarTouching = false;
-let barTouchStartX = 0;
-let barTouchStartY = 0;
-let barTouchStartTime = 0;
-let barStartScrollLeft = 0;
-let barHasMoved = false;
-let suppressQuickClickUntil = 0;
-
-const qbarEl = document.getElementById("quick-bar");
-
-qbarEl.addEventListener("touchstart", (e) => {
-  if (e.touches && e.touches.length > 0) {
-    isBarTouching = true;
-    barTouchStartX = e.touches[0].clientX;
-    barTouchStartY = e.touches[0].clientY;
-    barTouchStartTime = Date.now();
-    barStartScrollLeft = qbarEl.scrollLeft;
-    barHasMoved = false;
-  }
-}, { passive: true });
-
-qbarEl.addEventListener("touchmove", (e) => {
-  if (!isBarTouching) return;
-  if (e.touches && e.touches.length > 0) {
-    const dx = e.touches[0].clientX - barTouchStartX;
-    const dy = e.touches[0].clientY - barTouchStartY;
-    // Bất kỳ dịch chuyển nào > 5px (dù theo trục ngang hay trục dọc) đều xác nhận là vuốt / cuộn
-    if (Math.hypot(dx, dy) > 5) {
-      barHasMoved = true;
-      suppressQuickClickUntil = Date.now() + 600;
-    }
-  }
-}, { passive: true });
-
-qbarEl.addEventListener("touchend", () => {
-  const duration = Date.now() - barTouchStartTime;
-  const scrollDiff = Math.abs(qbarEl.scrollLeft - barStartScrollLeft);
-  // Nếu ngón tay đã dịch chuyển, hoặc vị trí cuộn thay đổi, hoặc giữ ngón tay quá 350ms (ngập ngừng / đè ngón tay)
-  if (barHasMoved || scrollDiff > 2 || duration > 350) {
-    barHasMoved = true;
-    suppressQuickClickUntil = Date.now() + 600;
-  }
-  isBarTouching = false;
-}, { passive: true });
-
-qbarEl.addEventListener("touchcancel", () => {
-  barHasMoved = true;
-  suppressQuickClickUntil = Date.now() + 600;
-  isBarTouching = false;
-}, { passive: true });
-
-qbarEl.addEventListener("scroll", () => {
-  barHasMoved = true;
-  suppressQuickClickUntil = Date.now() + 600;
-}, { passive: true });
-
-// Khi học sinh cuộn dọc trang qua khu vực quick-bar
-window.addEventListener("scroll", () => {
-  suppressQuickClickUntil = Date.now() + 600;
-}, { passive: true });
-
-// Chuột máy tính (click bình thường không bị cản)
-qbarEl.addEventListener("mousedown", () => {
-  barHasMoved = false;
-});
-
-// Xử lý click tập trung: Ngăn chặn triệt để ghost-click do vuốt gây ra
-qbarEl.addEventListener("click", (e) => {
-  if (Date.now() < suppressQuickClickUntil || barHasMoved) {
-    e.preventDefault();
-    e.stopPropagation();
-    return;
-  }
-
-  const btn = e.target.closest(".qbtn");
-  if (!btn) return;
-
-  const insertText = btn.getAttribute("data-insert");
-  if (insertText) {
-    insertAtCursor(insertText);
-  }
-});
-
-document.getElementById("student-name").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") startGame();
-});
-
-// Khôi phục trạng thái khi tải trang
-window.addEventListener("DOMContentLoaded", () => {
-  loadStateFromStorage();
-});
+  st.textContent="Chưa gửi được bài. Hãy sao chép dòng dưới đây và gửi cho giáo viên.";
+}
 </script>
 </body>
 </html>
